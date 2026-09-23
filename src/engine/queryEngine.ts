@@ -32,10 +32,19 @@ export class QueryEngine {
   }
 
   async run(userMessage: string): Promise<string> {
-    this.history.addMessage({ role: 'user', content: userMessage });
+    let isAutonomous = false;
+    let actualMessage = userMessage;
+
+    if (actualMessage.startsWith('/goal ')) {
+      isAutonomous = true;
+      actualMessage = actualMessage.substring(6);
+    }
+
+    this.history.addMessage({ role: 'user', content: actualMessage });
     
     let iterations = 0;
-    const maxIterations = this.config.maxIterations || 10;
+    const configMax = this.config.maxIterations || 10;
+    const maxIterations = isAutonomous ? Math.min(configMax, 10) : configMax;
     
     while (iterations < maxIterations) {
       iterations++;
@@ -144,7 +153,7 @@ export class QueryEngine {
           this.history.addMessage(errRes);
           this.display.printToolResult(tc.name, errRes.content!, true);
           continue;
-        } else if (perm === 'ask' && this.config.permissionMode !== 'auto') {
+        } else if (perm === 'ask' && this.config.permissionMode !== 'auto' && !isAutonomous) {
           const desc = JSON.stringify(tc.arguments, null, 2);
           const approved = await this.display.askPermission(tc.name, desc);
           if (!approved) {
