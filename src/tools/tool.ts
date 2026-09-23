@@ -5,10 +5,11 @@ export type PermissionLevel = 'allow' | 'ask' | 'deny';
 export interface ToolDef<T extends z.ZodType = z.ZodType> {
   name: string;
   description: string;
-  inputSchema: T;
+  inputSchema?: T;
+  jsonSchema?: object; // For MCP or other tools that provide raw JSON schemas
   permissionLevel?: PermissionLevel;
   isReadOnly?: boolean;
-  execute(args: z.infer<T>): Promise<string>;
+  execute(args: any): Promise<string>;
   validateInput?(args: unknown): { valid: boolean; error?: string };
 }
 
@@ -71,11 +72,15 @@ export function buildTool<T extends z.ZodType>(def: ToolDef<T>): Tool {
       if (def.validateInput) {
         return def.validateInput(args);
       }
-      const parsed = def.inputSchema.safeParse(args);
-      if (parsed.success) {
-        return { valid: true };
+      if (def.inputSchema) {
+        const parsed = def.inputSchema.safeParse(args);
+        if (parsed.success) {
+          return { valid: true };
+        }
+        return { valid: false, error: parsed.error.message };
       }
-      return { valid: false, error: parsed.error.message };
+      // If no inputSchema (e.g. MCP tool), skip rigorous Zod validation here
+      return { valid: true };
     },
     getOpenAISchema() {
       return {
@@ -83,7 +88,7 @@ export function buildTool<T extends z.ZodType>(def: ToolDef<T>): Tool {
         function: {
           name: this.name,
           description: this.description,
-          parameters: zodToJsonSchema(this.inputSchema)
+          parameters: this.jsonSchema ? this.jsonSchema : (this.inputSchema ? zodToJsonSchema(this.inputSchema) : { type: 'object', properties: {} })
         }
       };
     }

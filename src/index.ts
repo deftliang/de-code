@@ -14,6 +14,8 @@ import { globTool } from './tools/globTool.js';
 import { grepTool } from './tools/grepTool.js';
 import { bashTool } from './tools/bashTool.js';
 import { listDirTool } from './tools/listDirTool.js';
+import { McpManager } from './mcp/mcpManager.js';
+
 async function main() {
   const args = process.argv.slice(2);
   let prompt: string | undefined;
@@ -71,6 +73,10 @@ Examples:
   toolRegistry.register(grepTool);
   toolRegistry.register(bashTool);
   toolRegistry.register(listDirTool);
+  
+  const mcpManager = new McpManager();
+  await mcpManager.initialize(toolRegistry);
+
   const permissionEvaluator = new PermissionEvaluator();
   const display = new Display();
   
@@ -106,6 +112,8 @@ Examples:
     }
     input.close();
   }
+
+  await mcpManager.cleanup();
 }
 
 main().catch(err => {
