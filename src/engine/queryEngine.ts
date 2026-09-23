@@ -6,6 +6,8 @@ import { OpenAIClient, type StreamEvent } from '../llm/openaiClient.js';
 import { Display } from '../ui/display.js';
 import { buildSystemPrompt } from './systemPrompt.js';
 
+import { HistoryStore } from './historyStore.js';
+
 export class QueryEngine {
   private config: AgentConfig;
   private llmClient: OpenAIClient;
@@ -13,22 +15,30 @@ export class QueryEngine {
   private permissionEvaluator: PermissionEvaluator;
   private display: Display;
   private history: ConversationHistory;
+  private historyStore: HistoryStore;
   
   constructor(
     config: AgentConfig,
     llmClient: OpenAIClient,
     toolRegistry: ToolRegistry,
     permissionEvaluator: PermissionEvaluator,
-    display: Display
+    display: Display,
+    initialHistory?: Message[]
   ) {
     this.config = config;
     this.llmClient = llmClient;
     this.toolRegistry = toolRegistry;
     this.permissionEvaluator = permissionEvaluator;
     this.display = display;
+    this.historyStore = new HistoryStore();
     this.history = new ConversationHistory();
-    const toolNames = toolRegistry.getAll().map(t => t.name);
-    this.history.addMessage({ role: 'system', content: buildSystemPrompt(process.cwd(), toolNames) });
+    
+    if (initialHistory && initialHistory.length > 0) {
+      initialHistory.forEach(m => this.history.addMessage(m));
+    } else {
+      const toolNames = toolRegistry.getAll().map(t => t.name);
+      this.history.addMessage({ role: 'system', content: buildSystemPrompt(process.cwd(), toolNames) });
+    }
   }
 
   async run(userMessage: string): Promise<string> {
@@ -116,6 +126,7 @@ export class QueryEngine {
 
       if (toolCallsMap.size === 0) {
         this.history.addMessage({ role: 'assistant', content: fullText });
+        await this.historyStore.save(this.history.getMessages());
         return fullText;
       }
 
@@ -175,6 +186,7 @@ export class QueryEngine {
           this.display.printToolResult(tc.name, errRes.content!, true);
         }
       }
+      await this.historyStore.save(this.history.getMessages());
     }
     
     throw new Error('Max iterations reached.');

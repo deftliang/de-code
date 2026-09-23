@@ -14,7 +14,9 @@ import { globTool } from './tools/globTool.js';
 import { grepTool } from './tools/grepTool.js';
 import { bashTool } from './tools/bashTool.js';
 import { listDirTool } from './tools/listDirTool.js';
+import { gitTool } from './tools/gitTool.js';
 import { McpManager } from './mcp/mcpManager.js';
+import { HistoryStore } from './engine/historyStore.js';
 
 async function main() {
   const args = process.argv.slice(2);
@@ -33,10 +35,12 @@ Options:
   --base-url <url>     Set API base URL
   --model, -m <model>  Specify the model to use
   --auto-approve       Skip confirmation for all tool executions
+  --resume, -r         Resume previous conversation from history
   --help, -h           Show this help message
 
 Examples:
   de-agent                         Launch interactive REPL mode
+  de-agent -r                      Resume last conversation
   de-agent "create a react app"    Run a one-shot task
       `);
       process.exit(0);
@@ -48,6 +52,8 @@ Examples:
       cliOverrides.baseUrl = args[++i];
     } else if (arg === '--auto-approve') {
       cliOverrides.autoApprove = true;
+    } else if (arg === '--resume' || arg === '-r') {
+      cliOverrides.resume = true;
     } else if (!arg.startsWith('-')) {
       prompt = arg;
     } else {
@@ -73,6 +79,7 @@ Examples:
   toolRegistry.register(grepTool);
   toolRegistry.register(bashTool);
   toolRegistry.register(listDirTool);
+  toolRegistry.register(gitTool);
   
   const mcpManager = new McpManager();
   await mcpManager.initialize(toolRegistry);
@@ -80,12 +87,26 @@ Examples:
   const permissionEvaluator = new PermissionEvaluator();
   const display = new Display();
   
+  const historyStore = new HistoryStore();
+  let initialHistory: any[] = [];
+  if (finalConfig.resume) {
+    try {
+      initialHistory = await historyStore.load();
+      if (initialHistory.length > 0) {
+        console.log(`Resumed conversation with ${initialHistory.length} messages.`);
+      }
+    } catch (e) {
+      console.warn('Failed to load history.');
+    }
+  }
+
   const queryEngine = new QueryEngine(
     finalConfig,
     llmClient,
     toolRegistry,
     permissionEvaluator,
-    display
+    display,
+    initialHistory
   );
 
   display.printWelcome();

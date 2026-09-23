@@ -1,5 +1,9 @@
 import chalk from 'chalk';
 import * as readline from 'readline';
+import { marked } from 'marked';
+import { markedTerminal } from 'marked-terminal';
+
+marked.use(markedTerminal() as any);
 
 export class Display {
   printWelcome(): void {
@@ -20,6 +24,11 @@ export class Display {
 
   printUserMessage(msg: string): void {
     console.log(chalk.magenta.bold('\nUser: ') + msg);
+  }
+
+  printAssistantMessage(message: string): void {
+    const parsed = marked.parse(message) as string;
+    console.log(chalk.green.bold('\nAssistant: ') + parsed);
   }
 
   streamText(delta: string): void {
