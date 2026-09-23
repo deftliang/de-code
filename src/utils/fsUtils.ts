@@ -2,15 +2,26 @@ import { execSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 
+let cachedFiles: string[] | null = null;
+let cacheTime = 0;
+
 export function getProjectFiles(cwd: string): string[] {
+  const now = Date.now();
+  if (cachedFiles && (now - cacheTime < 5000)) {
+    return cachedFiles;
+  }
+
   try {
     // Try git ls-files first
     const output = execSync('git ls-files', { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'ignore'] });
-    return output.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+    cachedFiles = output.split('\n').map(l => l.trim()).filter(l => l.length > 0);
   } catch (e) {
     // Fallback to recursive readdir
-    return walkDirSync(cwd, cwd);
+    cachedFiles = walkDirSync(cwd, cwd);
   }
+  
+  cacheTime = now;
+  return cachedFiles;
 }
 
 function walkDirSync(dir: string, root: string): string[] {
