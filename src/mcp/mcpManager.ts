@@ -43,11 +43,11 @@ export class McpManager {
     const merged: McpConfig = { mcpServers: {} };
     
     // 1. Global config
-    const globalPath = path.join(os.homedir(), '.de-agent', 'mcp.json');
+    const globalPath = path.join(os.homedir(), '.de-code', 'mcp.json');
     await this.mergeConfigFromFile(globalPath, merged);
 
     // 2. Project config
-    const localPath = path.join(process.cwd(), '.de-agent-mcp.json');
+    const localPath = path.join(process.cwd(), '.de-code-mcp.json');
     await this.mergeConfigFromFile(localPath, merged);
 
     return merged;
@@ -85,7 +85,7 @@ export class McpManager {
     });
 
     const client = new Client(
-      { name: "de-agent", version: "0.1.0" },
+      { name: "de-code", version: "0.1.0" },
       { capabilities: {} }
     );
 

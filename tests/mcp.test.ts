@@ -6,10 +6,10 @@ import { McpManager } from '../src/mcp/mcpManager.js';
 import { ToolRegistry } from '../src/tools/tool.js';
 
 test('McpManager Integration', async (t) => {
-  const mcpConfigPath = path.join(process.cwd(), '.de-agent-mcp.json');
+  const mcpConfigPath = path.join(process.cwd(), '.de-code-mcp.json');
   const mockServerPath = path.join(process.cwd(), 'tests', 'mockMcpServer.js');
 
-  // Setup: create a local .de-agent-mcp.json pointing to our mock server
+  // Setup: create a local .de-code-mcp.json pointing to our mock server
   await fs.writeFile(mcpConfigPath, JSON.stringify({
     mcpServers: {
       testmcp: {

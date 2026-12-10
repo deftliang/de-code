@@ -14,7 +14,7 @@ describe('Tools Integration Tests', () => {
   let testFile: string;
 
   before(async () => {
-    tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'de-agent-test-'));
+    tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'de-code-test-'));
     testFile = path.join(tempDir, 'test.txt');
   });
 

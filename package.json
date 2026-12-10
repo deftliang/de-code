@@ -1,11 +1,11 @@
 {
-  "name": "de-agent",
+  "name": "de-code",
   "version": "0.1.0",
   "description": "AI Coding Agent - A Claude Code inspired terminal AI assistant",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "de-agent": "dist/index.js"
+    "de-code": "dist/index.js"
   },
   "files": [
     "dist",
@@ -18,7 +18,7 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test tests/**/*.test.ts",
     "prepublishOnly": "bun run build",
-    "postinstall": "echo '\\n  de-agent installed! Run: de-agent --help\\n'"
+    "postinstall": "echo '\\n  de-code installed! Run: de-code --help\\n'"
   },
   "keywords": [
     "ai",

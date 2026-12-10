@@ -17,7 +17,7 @@ export class Display {
 `;
     console.log(chalk.cyan.bold(logo));
     console.log(chalk.dim('==================================================='));
-    console.log(chalk.green.bold('✨ Welcome to de-agent!'));
+    console.log(chalk.green.bold('✨ Welcome to de-code!'));
     console.log(chalk.gray('Your terminal AI Coding Assistant is ready to help.'));
     console.log(chalk.dim('===================================================\n'));
   }

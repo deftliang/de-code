@@ -5,10 +5,10 @@ import * as path from 'path';
 import * as os from 'os';
 import { HistoryStore } from '../src/engine/historyStore.js';
 
-const testDir = path.join(os.tmpdir(), `de-agent-test-${Date.now()}`);
+const testDir = path.join(os.tmpdir(), `de-code-test-${Date.now()}`);
 const historyPath = path.join(testDir, 'history.jsonl');
 
-// Patch HistoryStore to use a temp path instead of ~/.de-agent/
+// Patch HistoryStore to use a temp path instead of ~/.de-code/
 class TestHistoryStore extends HistoryStore {
   private getHistoryFilePath(): string {
     return historyPath;

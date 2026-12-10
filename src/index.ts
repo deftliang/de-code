@@ -28,7 +28,7 @@ async function main() {
     const arg = args[i];
     if (arg === '--help' || arg === '-h') {
       console.log(`
-Usage: de-agent [options] [prompt]
+Usage: de-code [options] [prompt]
 
 Options:
   --api-key <key>      Set OpenAI/API key
@@ -39,9 +39,9 @@ Options:
   --help, -h           Show this help message
 
 Examples:
-  de-agent                         Launch interactive REPL mode
-  de-agent -r                      Resume last conversation
-  de-agent "create a react app"    Run a one-shot task
+  de-code                         Launch interactive REPL mode
+  de-code -r                      Resume last conversation
+  de-code "create a react app"    Run a one-shot task
       `);
       process.exit(0);
     } else if (arg === '--model' || arg === '-m') {
@@ -66,7 +66,7 @@ Examples:
   const finalConfig = { ...config, ...cliOverrides };
 
   if (!finalConfig.apiKey) {
-    console.error('Error: API key is required. Set DE_AGENT_API_KEY environment variable or pass --api-key.');
+    console.error('Error: API key is required. Set DE_CODE_API_KEY environment variable or pass --api-key.');
     process.exit(1);
   }
 

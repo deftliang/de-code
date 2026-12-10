@@ -1,4 +1,4 @@
-# de-agent
+# de-code
 
 A terminal-based AI Coding Agent inspired by Claude Code. Built with TypeScript, designed to assist you in your local development environment.
 
@@ -9,28 +9,28 @@ A terminal-based AI Coding Agent inspired by Claude Code. Built with TypeScript,
 - **Multi-Model Support**: Compatible with OpenAI-style APIs, allowing you to use Claude, DeepSeek, GPT-4o, or local Ollama models.
 - **Secure Execution**: Safe read-only commands run automatically, while dangerous operations (like `rm -rf`) require explicit user confirmation.
 - **Streaming Output**: Real-time markdown rendering and tool execution UI directly in your terminal.
-- **Dynamic System Prompt**: Automatically injects Git status, current working directory, OS info, and project memory (`.de-agent.md`).
+- **Dynamic System Prompt**: Automatically injects Git status, current working directory, OS info, and project memory (`.de-code.md`).
 
 ## Installation
 
-You can install `de-agent` globally via npm:
+You can install `de-code` globally via npm:
 
 ```bash
-npm install -g de-agent
+npm install -g de-code
 ```
 
 Or run it directly using `npx`:
 
 ```bash
-npx de-agent
+npx de-code
 ```
 
 ## Setup
 
-Before using `de-agent`, you need to provide an API key. By default, it expects an OpenAI-compatible API.
+Before using `de-code`, you need to provide an API key. By default, it expects an OpenAI-compatible API.
 
 ```bash
-export DE_AGENT_API_KEY="your-api-key"
+export DE_CODE_API_KEY="your-api-key"
 ```
 
 ### Custom Model & Base URL (Optional)
@@ -38,11 +38,11 @@ export DE_AGENT_API_KEY="your-api-key"
 If you want to use a different model or provider (e.g., DeepSeek, Claude via proxy, or Ollama):
 
 ```bash
-export DE_AGENT_MODEL_NAME="deepseek-chat"
-export DE_AGENT_BASE_URL="https://api.deepseek.com/v1"
+export DE_CODE_MODEL_NAME="deepseek-chat"
+export DE_CODE_BASE_URL="https://api.deepseek.com/v1"
 ```
 
-You can also create a config file at `~/.de-agent/config.json`:
+You can also create a config file at `~/.de-code/config.json`:
 
 ```json
 {
@@ -60,7 +60,7 @@ You can also create a config file at `~/.de-agent/config.json`:
 Launch the interactive prompt to chat and collaborate with the agent:
 
 ```bash
-de-agent
+de-code
 ```
 
 ### One-Shot Task Mode
@@ -68,7 +68,7 @@ de-agent
 Pass a prompt directly to execute a specific task and exit:
 
 ```bash
-de-agent "Create a new Express.js hello world server in the current directory"
+de-code "Create a new Express.js hello world server in the current directory"
 ```
 
 ### CLI Options
@@ -81,7 +81,7 @@ de-agent "Create a new Express.js hello world server in the current directory"
 
 ## Project Memory
 
-If you create a `.de-agent.md` file in the root of your project, the agent will automatically read it and include its contents in its system prompt. This is useful for providing project-specific instructions, coding guidelines, or architectural context.
+If you create a `.de-code.md` file in the root of your project, the agent will automatically read it and include its contents in its system prompt. This is useful for providing project-specific instructions, coding guidelines, or architectural context.
 
 ## License
 

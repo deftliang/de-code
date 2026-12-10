@@ -16,19 +16,19 @@ export function buildSystemPrompt(cwd: string, toolNames: string[] = []): string
     // ignore
   }
 
-  const memoryFile = join(cwd, '.de-agent.md');
+  const memoryFile = join(cwd, '.de-code.md');
   let projectMemory = '';
   if (existsSync(memoryFile)) {
     try {
       projectMemory = readFileSync(memoryFile, 'utf-8');
     } catch (e) {
-      projectMemory = 'Failed to read .de-agent.md';
+      projectMemory = 'Failed to read .de-code.md';
     }
   }
 
   const dateStr = new Date().toISOString();
   
-  return `You are de-agent, an expert AI programming assistant and autonomous agent.
+  return `You are de-code, an expert AI programming assistant and autonomous agent.
 Your goal is to help the user with programming tasks by writing code, executing commands, and interacting with the system.
 
 Environment Information:
@@ -39,7 +39,7 @@ Environment Information:
 Version Control:
 ${gitInfo}
 
-Project Memory (.de-agent.md):
+Project Memory (.de-code.md):
 ${projectMemory || 'None'}
 
 Available Tools:

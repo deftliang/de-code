@@ -4,7 +4,7 @@ import * as os from 'os';
 
 export class HistoryStore {
   private getHistoryFilePath(): string {
-    return path.join(os.homedir(), '.de-agent', 'history.jsonl');
+    return path.join(os.homedir(), '.de-code', 'history.jsonl');
   }
 
   async save(messages: any[]): Promise<void> {
